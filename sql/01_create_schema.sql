@@ -1,0 +1,18 @@
+CREATE DATABASE IF NOT EXISTS library_portfolio;
+USE library_portfolio;
+CREATE TABLE user_role (id INT PRIMARY KEY, name VARCHAR(50) NOT NULL UNIQUE);
+CREATE TABLE library_user (id INT PRIMARY KEY, role_id INT NOT NULL, display_name VARCHAR(100) NOT NULL, member_status BOOLEAN NOT NULL, FOREIGN KEY(role_id) REFERENCES user_role(id));
+CREATE TABLE student (user_id INT PRIMARY KEY, program VARCHAR(50), FOREIGN KEY(user_id) REFERENCES library_user(id));
+CREATE TABLE lecturer (user_id INT PRIMARY KEY, faculty VARCHAR(50), FOREIGN KEY(user_id) REFERENCES library_user(id));
+CREATE TABLE admin (user_id INT PRIMARY KEY, access_id VARCHAR(30) UNIQUE, FOREIGN KEY(user_id) REFERENCES library_user(id));
+CREATE TABLE author (id INT PRIMARY KEY, name VARCHAR(100) NOT NULL);
+CREATE TABLE publisher (id INT PRIMARY KEY, name VARCHAR(100) NOT NULL);
+CREATE TABLE category (id INT PRIMARY KEY, name VARCHAR(100) NOT NULL);
+CREATE TABLE resource_type (id INT PRIMARY KEY, name VARCHAR(100) NOT NULL);
+CREATE TABLE shelf (id INT PRIMARY KEY, floor_no INT, location VARCHAR(50));
+CREATE TABLE resource (id INT PRIMARY KEY, title VARCHAR(200) NOT NULL, author_id INT NOT NULL, publisher_id INT NOT NULL, category_id INT NOT NULL, type_id INT NOT NULL, published DATE, FOREIGN KEY(author_id) REFERENCES author(id), FOREIGN KEY(publisher_id) REFERENCES publisher(id), FOREIGN KEY(category_id) REFERENCES category(id), FOREIGN KEY(type_id) REFERENCES resource_type(id), INDEX idx_title(title));
+CREATE TABLE digital_resource (resource_id INT PRIMARY KEY, url VARCHAR(500), FOREIGN KEY(resource_id) REFERENCES resource(id));
+CREATE TABLE physical_resource (resource_id INT PRIMARY KEY, shelf_id INT NOT NULL, FOREIGN KEY(resource_id) REFERENCES resource(id), FOREIGN KEY(shelf_id) REFERENCES shelf(id));
+CREATE TABLE penalty (id INT PRIMARY KEY, name VARCHAR(50), amount DECIMAL(10,2) NOT NULL CHECK(amount>=0));
+CREATE TABLE loan (id INT PRIMARY KEY, user_id INT NOT NULL, resource_id INT NOT NULL, checkout_date DATE NOT NULL, checkin_date DATE, penalty_id INT, paid BOOLEAN NOT NULL DEFAULT FALSE, FOREIGN KEY(user_id) REFERENCES library_user(id), FOREIGN KEY(resource_id) REFERENCES resource(id), FOREIGN KEY(penalty_id) REFERENCES penalty(id), CHECK(checkin_date IS NULL OR checkin_date>=checkout_date), INDEX idx_checkout(checkout_date));
+CREATE TABLE membership_payment (id INT PRIMARY KEY, user_id INT NOT NULL UNIQUE, price DECIMAL(10,2) CHECK(price>=0), status ENUM('successful','unsuccessful','pending') NOT NULL, FOREIGN KEY(user_id) REFERENCES library_user(id));
