@@ -1,0 +1,17 @@
+USE library_portfolio;
+INSERT INTO user_role VALUES (1,'Admin'),(2,'Lecturer'),(3,'Student');
+INSERT INTO library_user VALUES (1,1,'Demo Admin',1),(2,2,'Demo Lecturer',1),(3,3,'Demo Student A',1),(4,3,'Demo Student B',1);
+INSERT INTO admin VALUES (1,'DEMO-01');
+INSERT INTO lecturer VALUES (2,'Science');
+INSERT INTO student VALUES (3,'Data Science'),(4,'Engineering');
+INSERT INTO author VALUES (1,'Demo Author A'),(2,'Demo Author B');
+INSERT INTO publisher VALUES (1,'Demo Press');
+INSERT INTO category VALUES (1,'Science'),(2,'Mathematics');
+INSERT INTO resource_type VALUES (1,'Book'),(2,'Article');
+INSERT INTO shelf VALUES (1,1,'North');
+INSERT INTO resource VALUES (1,'Introduction to Statistics',1,1,2,1,'2022-02-19'),(2,'Science Methods',2,1,1,2,'2023-01-01');
+INSERT INTO physical_resource VALUES (1,1);
+INSERT INTO digital_resource VALUES (2,'https://example.invalid/article');
+INSERT INTO penalty VALUES (1,'Late',5),(2,'Lost',200),(3,'Broken',50);
+INSERT INTO loan VALUES (1,3,1,'2023-09-11','2023-10-13',1,0),(2,4,1,'2023-10-20',NULL,NULL,0),(3,3,2,'2023-11-01','2023-11-02',NULL,0);
+INSERT INTO membership_payment VALUES (1,3,20,'successful'),(2,4,20,'pending');
